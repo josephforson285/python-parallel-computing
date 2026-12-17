@@ -1,0 +1,8 @@
+# input photos and filtered output
+Img2/
+outim/
+
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/

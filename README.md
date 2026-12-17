@@ -42,8 +42,8 @@ Each method was timed once, with the single-process version first. The second ru
 ## Running it
 
 ```bash
-git clone https://github.com/josephforson285/parrallelism_sci_computing.git
-cd parrallelism_sci_computing
+git clone https://github.com/josephforson285/python-parallel-computing.git
+cd python-parallel-computing
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 jupyter notebook multiprocessing_and_edge_detection.ipynb

@@ -15,3 +15,26 @@ Standard Python runs only one thread of Python code at a time, because of its Gl
 Separate processes each have their own Python interpreter, so they can run at the same time on different CPU cores:
 
 <img src="images/parallelism2.png" alt="Two threads running at the same time on two CPUs" width="560">
+
+## What the notebook covers
+
+| Topic | Example |
+|---|---|
+| Creating processes | Running several calculations at once and tracking process IDs |
+| Sharing data | Shared memory, managers, queues and pipes, including a restaurant order queue |
+| Race conditions | Two processes updating one balance: without a lock, 4 of 5 runs gave the wrong total; with a lock, all 5 were correct |
+| Process pools | Spreading a list of tasks across all CPU cores |
+| Mini project | Edge detection on thousands of photos |
+
+## Mini project: edge detection
+
+Each photo is converted to grayscale, smoothed with a Gaussian blur to reduce noise, then passed through OpenCV's Canny edge detector.
+
+| Method | Time | Speed |
+|---|---:|---:|
+| One process | 70.70 s | 1× |
+| Pool of 8 processes | 23.13 s | 3.1× |
+
+Eight processes did not make it eight times faster. The laptop's Intel i7-8565U has 4 physical cores, each handling two threads, and all processes share the same disk and memory. Starting processes also takes time.
+
+Each method was timed once, with the single-process version first. The second run may have benefited from photos already held in memory, so the exact speed-up could vary.

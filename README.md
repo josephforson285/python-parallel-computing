@@ -38,3 +38,21 @@ Each photo is converted to grayscale, smoothed with a Gaussian blur to reduce no
 Eight processes did not make it eight times faster. The laptop's Intel i7-8565U has 4 physical cores, each handling two threads, and all processes share the same disk and memory. Starting processes also takes time.
 
 Each method was timed once, with the single-process version first. The second run may have benefited from photos already held in memory, so the exact speed-up could vary.
+
+## Running it
+
+```bash
+git clone https://github.com/josephforson285/parrallelism_sci_computing.git
+cd parrallelism_sci_computing
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+jupyter notebook multiprocessing_and_edge_detection.ipynb
+```
+
+For the mini project, put your own `.jpg` or `.png` photos in a folder called `Img2/`. The results are saved in `outim/`. The original photos are not included.
+
+The notebook was written on Linux. On Windows and macOS, functions defined in a notebook may not work with `multiprocessing`; moving them into a separate `.py` file and importing them fixes this.
+
+## Author
+
+Joseph Forson. Created for the PyPro-SCiDaS course taught by Dr. Yae Olatoundji Gaba at AIMS Rwanda, September 2025.
